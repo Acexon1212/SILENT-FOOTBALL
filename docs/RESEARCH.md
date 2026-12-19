@@ -1,7 +1,7 @@
 # SILENT FOOTBALL — Research and technical direction
 
 Date: 19 December 2026  
-Current public prototype: Build 0.3
+Current public prototype: Build 0.4
 
 ## Product target
 
@@ -54,7 +54,17 @@ A recently updated Godot football simulation (not a browser asset pack). Its fea
 
 ### CC0 locomotion option — https://github.com/KinemIQ/Free-Game-Animations
 
-The inspected CC0 pack provides general humanoid locomotion and game actions. It is not a football-specific library: it does not supply a complete set of dribbling, trapping, passing, shooting, tackling and goalkeeper animations. It was not added to Build 0.3.
+The inspected CC0 pack provides general humanoid locomotion and game actions. It is not a football-specific library: it does not supply a complete set of dribbling, trapping, passing, shooting, tackling and goalkeeper animations. It was not added to Build 0.4.
+
+### Rigged player model added in Build 0.4 — Quaternius Animated Men
+
+- Source: https://github.com/kendrekaran/striker-3d
+- The inspected repository README documents `assets/player.glb` as a Quaternius Animated Men character, converted from FBX to GLB, with the applicable `assets/LICENSE-quaternius.txt` file.
+- The asset licence is CC0 1.0 Universal. The third-party project's game code is separate; SILENT FOOTBALL uses only the player model asset under its stated licence, not that project's code.
+- Runtime URL is pinned to the inspected source commit via jsDelivr. The model is loaded once, bounding-box fitted to 1.82 m, cloned with SkeletonUtils for independent skinned skeletons, and animated through 22 independent AnimationMixers.
+- The included generic animation set supports Idle, Walk and Run. It is not a set of football actions. Build 0.4 therefore improves player silhouette and locomotion, but kick/receive/tackle/keeper-save motions remain incomplete.
+- Every cloned player gets team-colour material variants. A 12-second load timeout preserves the procedural player fallback if the GLB source or CDN is unreachable.
+- The asset may be redistributed under CC0. Courtesy credit is documented in `CREDITS.md`.
 
 ## Architecture decisions
 
@@ -67,7 +77,7 @@ The inspected CC0 pack provides general humanoid locomotion and game actions. It
 7. Use instancing for repeated crowd/stand details and limit expensive real-time shadows on mobile.
 8. Replace procedural placeholder players with legally reusable rigged character models and football-specific animations only when the source licence and retargeting pipeline are verified.
 
-## Build 0.3: what exists now
+## Build 0.4: what exists now
 
 - 11-v-11 exhibition setup and 4-3-3 team shape.
 - 105 × 68 metre pitch, procedural grass texture and field markings.
@@ -78,7 +88,7 @@ The inspected CC0 pack provides general humanoid locomotion and game actions. It
 - Broadcast-inspired camera, scorebug, match clock, pause and full-time screens.
 - Touch controls and three graphics presets.
 
-Build 0.3 is a gameplay and presentation foundation, not photorealistic football. The player characters are still stylized primitives, the AI is early-stage, and rules, goalkeeper saves, contact animation and football-specific animation coverage remain incomplete.
+Build 0.4 is a gameplay and presentation foundation, not photorealistic football. The player characters are still stylized primitives, the AI is early-stage, and rules, goalkeeper saves, contact animation and football-specific animation coverage remain incomplete.
 
 ## Next acceptance gates
 
@@ -112,7 +122,7 @@ Do not scrape eFootball assets, extract proprietary models/animations, or use re
 
 ## Known verification status
 
-- The Build 0.3 JavaScript module passed a local syntax check before publishing.
+- The Build 0.4 JavaScript module passed a local syntax check before publishing.
 - Static HTML checks found the expected control element IDs.
 - The compressed payload stored in the repository was fetched back and its exact encoded length and checksum matched the local source.
 - A browser-level live-page test was not completed in this environment. The GitHub Pages URL must still be opened on the target phone to confirm the new deployment and actual rendering.
