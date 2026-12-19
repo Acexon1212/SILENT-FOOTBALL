@@ -2,36 +2,41 @@
 
 A mobile-first, browser-playable 3D football prototype with a realistic broadcast-inspired presentation.
 
-## Current build
+## Play
 
-- Three.js 3D pitch, stadium bowl, goals, lighting and broadcast-style scoreboard.
-- Blue and red teams with a small-sided match simulation.
-- Touch joystick, pass, shoot, switch-player and sprint controls.
-- Basic ball movement, possession, opponent pressure and score tracking.
-- No account, paid service, API key or live-game execution required.
+After GitHub Pages finishes publishing, open:
 
-## Play locally
+https://acexon1212.github.io/SILENT-FOOTBALL/
 
-Serve this folder with any static web server, then open `index.html` in a modern browser. The Three.js module is loaded from jsDelivr, so an internet connection is required for the first load.
+Use landscape orientation on phones. The first load requires an internet connection because Three.js is loaded from jsDelivr.
 
-## Mobile controls
+## Current prototype
 
-- Left joystick: move the selected player.
-- PASS: pass toward a forward teammate.
-- SHOOT: shoot in the direction the player is facing.
-- SWITCH: select another blue player.
-- SPRINT: hold to run faster.
+- 3D pitch markings, goals, stadium stands, floodlight towers and broadcast-style scoreboard.
+- Blue team versus red team exhibition match.
+- Touch joystick, pass, shoot, player switch and sprint controls.
+- Keyboard support for desktop and external keyboards.
+- Basic ball movement, possession, opponent behaviour and score tracking.
 
-Landscape orientation is recommended.
+## Controls
 
-## Project direction
+| Action | Touch | Keyboard |
+|---|---|---|
+| Move | Left virtual joystick | WASD / arrow keys |
+| Pass | PASS | E |
+| Shoot | SHOOT | Space or F |
+| Switch player | SWITCH | Q or C |
+| Sprint | Hold SPRINT | Hold Shift |
 
-This is the first playable foundation, not a finished eFootball-scale game. Next development priorities are improved player animation, full 11v11 formations, more capable team tactics, goalkeeper behavior, audio, match settings and performance testing on real Android devices.
+## Development status
+
+This is an early playable prototype, not a finished eFootball-scale game. The current match uses simplified player models, a small-sided team setup and early-stage AI. Planned work includes full 11-a-side formations, improved player animation, goalkeeper logic, tactical AI, audio, match rules, performance tuning and more detailed stadium presentation.
 
 ## Technology
 
+- Three.js 0.160.0
+- WebGL
 - HTML, CSS and JavaScript
-- Three.js
-- Static hosting (GitHub Pages compatible)
+- GitHub Pages hosting
 
-All gameplay is a local prototype. It does not connect to real teams, online multiplayer, gambling, or payment systems.
+No live multiplayer, paid assets or real-world club licences are included at this stage.
