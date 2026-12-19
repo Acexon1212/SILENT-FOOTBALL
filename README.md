@@ -48,7 +48,7 @@ The architecture was informed by public football-game engineering examples, incl
 - https://github.com/luketas/soccer-ai — role-based player behavior and broadcast-camera concepts.
 - https://github.com/AbdSattout/football — ball-flight physics concepts.
 
-These projects were inspected as references; their code and assets were not copied into SILENT FOOTBALL. Where a clear reuse licence was not available, the implementation was developed independently.
+Additional gameplay study: https://github.com/Tightened1/browser-football (shielding, feints, charged shots, match flow and rule handling) and https://xsim75.itch.io/noscript-football (a much larger Godot football simulation with advanced ball control, goalkeepers, weather, turf and referee systems). These are design references only. These projects were inspected as references; their code and assets were not copied into SILENT FOOTBALL. Where a clear reuse licence was not available, the implementation was developed independently.
 
 ## Roadmap
 
