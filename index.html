@@ -4,15 +4,15 @@
 <body><main><h1>SILENT FOOTBALL</h1><p id="state">Loading the rebuilt 3D match engine…</p><progress id="progress" max="2" value="0"></progress><p><small>BUILD 0.4 • RIGGED PLAYERS • 11 vs 11</small></p></main>
 <script>
 (async()=>{const state=document.getElementById('state'),bar=document.getElementById('progress');try{
- const script=document.createElement('script');script.src='./assets/v04/game-data.js?v=0.4';script.onload=()=>bar.value=1;script.onerror=()=>{throw new Error('Game data could not be loaded.')};document.head.appendChild(script);await new Promise((resolve,reject)=>{script.onload=resolve;script.onerror=reject});
+ const script=document.createElement('script');script.src='./assets/v04/game-data.js?v=0.6-camera';script.onload=()=>bar.value=1;script.onerror=()=>{throw new Error('Game data could not be loaded.')};document.head.appendChild(script);await new Promise((resolve,reject)=>{script.onload=resolve;script.onerror=reject});
  const encoded=window.__SILENT_GAME_B64__;if(typeof encoded!=='string'||encoded.length!==19772)throw new Error('Game bundle integrity check failed.');
  const binary=atob(encoded),bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
  if(!('DecompressionStream'in window))throw new Error('This browser does not support gzip decompression. Update Chrome and retry.');
  let html=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
  if(!html.includes('MATCH ENGINE 0.4')||!html.includes('ENTER THE PITCH'))throw new Error('Decoded game bundle did not pass its content check.');
  // Mobile readability pass: bring the broadcast camera closer and keep HUD elements clear.
- html=html.replace('new THREE.Vector3(active.x*.22,66,active.z+74)','new THREE.Vector3(active.x*.18,47,active.z+54)');
- html=html.replace('camera.lookAt(active.x*.15,0,active.z-7)','camera.lookAt(active.x*.12,0,active.z-5)');
+ html=html.replace(/active\\.x\\*\\.22,\\s*66,\\s*active\\.z\\+74/g,'active.x*.18,39,active.z+43');
+ html=html.replace(/active\\.x\\*\\.15,\\s*0,\\s*active\\.z-7/g,'active.x*.12,0,active.z-4');
  html=html.replace('</head>', `<style id="silent-mobile-readability">
  html,body{width:100%;height:100%;overflow:hidden}
  canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0}
