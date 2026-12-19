@@ -8,8 +8,34 @@
  const encoded=window.__SILENT_GAME_B64__;if(typeof encoded!=='string'||encoded.length!==19772)throw new Error('Game bundle integrity check failed.');
  const binary=atob(encoded),bytes=new Uint8Array(binary.length);for(let i=0;i<binary.length;i++)bytes[i]=binary.charCodeAt(i);
  if(!('DecompressionStream'in window))throw new Error('This browser does not support gzip decompression. Update Chrome and retry.');
- const html=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+ let html=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
  if(!html.includes('MATCH ENGINE 0.4')||!html.includes('ENTER THE PITCH'))throw new Error('Decoded game bundle did not pass its content check.');
+ // Mobile readability pass: bring the broadcast camera closer and keep HUD elements clear.
+ html=html.replace('new THREE.Vector3(active.x*.22,66,active.z+74)','new THREE.Vector3(active.x*.18,47,active.z+54)');
+ html=html.replace('camera.lookAt(active.x*.15,0,active.z-7)','camera.lookAt(active.x*.12,0,active.z-5)');
+ html=html.replace('</head>', `<style id="silent-mobile-readability">
+ html,body{width:100%;height:100%;overflow:hidden}
+ canvas{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+ #hud{z-index:2}
+ #message{top:42%!important;font-size:clamp(24px,4vw,46px)!important;letter-spacing:2px!important;max-width:90vw;text-align:center;white-space:nowrap}
+ .top{top:max(8px,env(safe-area-inset-top))!important;padding:6px 12px!important;min-width:230px!important;gap:9px!important}
+ .score{font-size:clamp(20px,3vw,30px)!important}
+ .controls{height:112px!important;bottom:max(10px,env(safe-area-inset-bottom))!important;padding:0 14px!important;align-items:end!important}
+ #stick{width:88px!important;height:88px!important}
+ #nub{width:38px!important;height:38px!important;left:24px!important;top:24px!important}
+ .actions{grid-template-columns:repeat(3,58px)!important;gap:7px!important}
+ .act{width:58px!important;height:52px!important;font-size:9px!important}
+ .hint{bottom:124px!important;font-size:9px!important}
+ @media (orientation:landscape) and (max-height:520px){
+  .controls{height:96px!important}
+  #stick{width:76px!important;height:76px!important}
+  #nub{left:19px!important;top:19px!important;width:36px!important;height:36px!important}
+  .actions{grid-template-columns:repeat(3,54px)!important;gap:5px!important}
+  .act{width:54px!important;height:48px!important}
+  .hint{display:none!important}
+ }
+ </style></head>`);
+
  bar.value=2;document.open();document.write(html);document.close();
  }catch(error){state.textContent='The match engine could not load: '+(error&&error.message?error.message:String(error))+' Check your connection and refresh.';bar.remove()}})();
 </script></body></html>
