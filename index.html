@@ -77,8 +77,25 @@ function tackle(){if(owner&&owner.team==='red'&&Math.hypot(owner.x-active.x,owne
 $('pass').addEventListener('pointerdown',e=>{e.preventDefault();passBall()});$('shoot').addEventListener('pointerdown',e=>{e.preventDefault();shootBall()});$('switch').addEventListener('pointerdown',e=>{e.preventDefault();let i=blueTeam.indexOf(active);active=blueTeam[(i+1)%blueTeam.length];if(owner?.team==='blue')owner=active});$('sprint').addEventListener('pointerdown',e=>{e.preventDefault();sprinting=true});['pointerup','pointercancel','pointerleave'].forEach(ev=>$('sprint').addEventListener(ev,()=>sprinting=false));
 const stick=$('stick'),nub=$('nub');let pointer=null;function stickMove(e){const r=stick.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy,l=Math.hypot(dx,dy),max=43;if(l>max){dx=dx/l*max;dy=dy/l*max}keys.x=dx/max;keys.y=-dy/max;nub.style.transform=`translate(${dx}px,${dy}px)`}
 stick.addEventListener('pointerdown',e=>{pointer=e.pointerId;stick.setPointerCapture(pointer);stickMove(e)});stick.addEventListener('pointermove',e=>{if(e.pointerId===pointer)stickMove(e)});function stickEnd(e){if(e.pointerId===pointer){pointer=null;keys.x=keys.y=0;nub.style.transform='translate(0,0)'}}stick.addEventListener('pointerup',stickEnd);stick.addEventListener('pointercancel',stickEnd);
+// Keyboard support for desktop testing and external phone keyboards.
+const pressed=new Set();
+addEventListener('keydown',e=>{
+ const k=e.key.toLowerCase();
+ if(['arrowup','arrowdown','arrowleft','arrowright',' ','shift'].includes(k))e.preventDefault();
+ pressed.add(k);
+ if((k==='e'||k==='x')&&!e.repeat)passBall();
+ if((k===' '||k==='f')&&!e.repeat)shootBall();
+ if((k==='q'||k==='c')&&!e.repeat){const i=blueTeam.indexOf(active);active=blueTeam[(i+1)%blueTeam.length];if(owner?.team==='blue')owner=active}
+ if(k==='shift')sprinting=true;
+});
+addEventListener('keyup',e=>{const k=e.key.toLowerCase();pressed.delete(k);if(k==='shift')sprinting=false});
+function updateKeyboard(){
+ const x=(pressed.has('arrowright')||pressed.has('d')?1:0)-(pressed.has('arrowleft')||pressed.has('a')?1:0);
+ const y=(pressed.has('arrowup')||pressed.has('w')?1:0)-(pressed.has('arrowdown')||pressed.has('s')?1:0);
+ if(x||y){keys.x=x;keys.y=y}else if(pointer===null){keys.x=0;keys.y=0}
+}
 $('kickoff').onclick=()=>{$('start').style.display='none';started=true;notify('KICK OFF')};
-function update(dt){if(!started)return;elapsed+=dt;$('clock').textContent=String(Math.floor(elapsed/60)).padStart(2,'0')+':'+String(Math.floor(elapsed%60)).padStart(2,'0');const speed=sprinting?13:8.2;if(owner===active){const dx=keys.x, dz=-keys.y;const l=Math.hypot(dx,dz);if(l>.08){active.x+=dx/l*speed*dt;active.z+=dz/l*speed*dt;active.dir.set(dx/l,0,dz/l);active.group.rotation.y=Math.atan2(active.dir.x,active.dir.z)}}
+function update(dt){if(!started)return;updateKeyboard();elapsed+=dt;$('clock').textContent=String(Math.floor(elapsed/60)).padStart(2,'0')+':'+String(Math.floor(elapsed%60)).padStart(2,'0');const speed=sprinting?13:8.2;if(owner===active){const dx=keys.x, dz=-keys.y;const l=Math.hypot(dx,dz);if(l>.08){active.x+=dx/l*speed*dt;active.z+=dz/l*speed*dt;active.dir.set(dx/l,0,dz/l);active.group.rotation.y=Math.atan2(active.dir.x,active.dir.z)}}
 for(const p of players){p.x=THREE.MathUtils.clamp(p.x,-33,33);p.z=THREE.MathUtils.clamp(p.z,-51,51);p.group.position.x=p.x;p.group.position.z=p.z}
 for(const p of blueTeam){if(p!==active&&p!==owner){const tx=THREE.MathUtils.clamp(ball.position.x*.55+p.x*.45,-28,28),tz=THREE.MathUtils.clamp(ball.position.z+7,-43,43);moveToward(p,tx,tz,3.3,dt)}}
 for(const p of redTeam){if(p===owner&&p.team==='red'){moveToward(p,0,53,5.3,dt);if(p.z>35){ball.position.set(p.x,.5,p.z);ballV.set(0,0,0);owner=null;scoreR++;$('score').textContent=scoreB+' : '+scoreR;notify('RIVALS SCORE');reset(false)}}else if(owner?.team==='blue'){moveToward(p,owner.x,owner.z,4.2,dt)}else{const target=ball.position;moveToward(p,target.x,target.z,3.5,dt)}}
